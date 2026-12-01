@@ -147,7 +147,17 @@ function Art({k}){
 const norm=p=>({t:p.title,d:p.description,tools:p.tools||[],art:p.art,img:p.img,dark:p.dark,gh:p.github||CFG.github,live:p.live});
 function Projects(){
   const [list,setList]=useState(PROJECTS.map(p=>({...p,gh:CFG.github})));
-  useEffect(()=>{fetch("/api/projects").then(r=>r.ok?r.json():Promise.reject()).then(d=>d.length&&setList(d.map(norm))).catch(()=>{})},[]);
+  useEffect(() => {
+    fetch("https://portfolio2-0-8gvq.onrender.com/api/projects")
+      .then(r => {
+        if (!r.ok) throw new Error("Failed to load projects");
+        return r.json();
+      })
+      .then(d => {
+        if (d.length) setList(d.map(norm));
+      })
+      .catch(err => console.error("Projects loading error:", err));
+  }, []);
   return html`<section id="projects"><${Rv}>
     <h2>Projects</h2><div class="sub">// things I’ve built (loaded from MongoDB)</div>
     <div class="pg">${list.map(p=>html`<article class="pc" key=${p.t}>
