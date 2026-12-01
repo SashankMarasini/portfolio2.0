@@ -11,7 +11,11 @@ const Message = require('./models/Message');
 
 const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || true }));
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN,
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type']
+}));
 app.use(express.json({ limit: '10kb' }));
 
 const mailer = process.env.SMTP_USER && process.env.SMTP_PASS
