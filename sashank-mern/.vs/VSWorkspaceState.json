@@ -1,9 +1,11 @@
 {
   "ExpandedNodes": [
     "",
-    "\\server",
+    "\\client",
+    "\\client\\public",
+    "\\client\\src",
     "\\server\\models"
   ],
-  "SelectedNode": "\\server\\index.js",
+  "SelectedNode": "\\client\\src\\particles.js",
   "PreviewInSolutionExplorer": false
 }
