@@ -56,5 +56,14 @@ app.use(express.static(dist));
 app.get(/^\/(?!api).*/, (req, res, next) => res.sendFile(path.join(dist, 'index.html'), err => err && next()));
 
 mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sashank_portfolio')
-  .then(() => app.listen(process.env.PORT || 5000, () => console.log('API running on port ' + (process.env.PORT || 5000))))
-  .catch(e => { console.error('MongoDB connection failed:', e.message); process.exit(1); });
+  .then(() => {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log('API running on port ' + PORT);
+    });
+  })
+  .catch(e => {
+    console.error('MongoDB connection failed:', e.message);
+    process.exit(1);
+  });
