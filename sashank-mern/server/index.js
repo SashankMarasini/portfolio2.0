@@ -12,8 +12,13 @@ const Message = require('./models/Message');
 const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN,
-  methods: ['GET', 'POST'],
+  origin: [
+    'https://zesty-sprite-0af689.netlify.app/',
+    'https://www.sashank-marasini.me/',
+    'https://sashank-marasini.me/',
+    'http://localhost:5173'
+  ],
+  methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type']
 }));
 app.use(express.json({ limit: '10kb' }));
