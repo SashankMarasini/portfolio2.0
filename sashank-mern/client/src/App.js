@@ -191,7 +191,7 @@ function Contact(){
   const [st,setSt]=useState(["",""]);
   const send=async e=>{e.preventDefault();const f=e.target;setSt(["","sending…"]);
     const body=Object.fromEntries(new FormData(f));
-    try{const r=await fetch("/YOUR_RENDER_URL/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();
+    try{const r=await fetch("https://portfolio2-0-8gvq.onrender.com/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();
       if(r.ok){setSt(["ok","Message sent. I’ll reply soon."]);f.reset()}else setSt(["er",d.error||"Could not send. Please email me directly."])}
     catch{setSt(["er","Network error. Please email me directly."])}};
   return html`<section id="contact"><${Rv}>
